@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anshuman Holkar | Software Engineer & Open-Source Contributor</title>
+  <meta name="description" content="Portfolio of Anshuman Holkar - Software Engineer specializing in robust backend systems, resilient parsers, RFC-compliant network tools, and open-source systems.">
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              'cyan-glow': '#22d3ee',
+              indigo: '#6366f1',
+              dark: '#07090e',
+              surface: '#0f141f',
+              card: '#141b2a',
+              border: '#1f293d'
+            }
+          },
+          animation: {
+            'glow-pulse': 'glow 3s ease-in-out infinite',
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            glow: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.8' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #07090e; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    
+    .glass {
+      background: rgba(15, 20, 31, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(20, 27, 42, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      background: rgba(24, 33, 52, 0.85);
+      border-color: rgba(6, 182, 212, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.15);
+    }
+    .glow-bg {
+      background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 60%);
+    }
+  </style>
+</head>
+
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-300 min-h-screen">
+
+  <!-- Background Decorative Ambient Lights -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[450px] bg-cyan-500/10 rounded-full blur-[130px]"></div>
+    <div class="absolute top-[35%] -left-32 w-[450px] h-[450px] bg-indigo-500/10 rounded-full blur-[140px]"></div>
+    <div class="absolute top-[65%] -right-32 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[150px]"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 glass border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center font-bold text-white font-mono shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          AH
+        </div>
+        <div>
+          <span class="font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors">Anshuman Holkar</span>
+          <span class="hidden sm:inline-block text-xs text-slate-400 font-mono ml-2 py-0.5 px-2 bg-slate-800/80 rounded-full border border-slate-700/60">Software Engineer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-cyan-400 transition-colors">10 Open-Source PRs</a>
+        <a href="#skills" class="hover:text-cyan-400 transition-colors">Architecture & Skills</a>
+        <a href="#video-mode" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-cyan-400 font-semibold bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-800/50">
+          <i data-lucide="video" class="w-3.5 h-3.5"></i> Video Guide Mode
+        </a>
+        <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+        <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/anshumanholkar" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors" title="GitHub Profile">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-cyan-200 rounded-lg transition-all shadow-md shadow-cyan-500/20 active:scale-95">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i> Let's Connect
+        </a>
+        <!-- Mobile hamburger -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden glass border-b border-brand-border px-4 pt-3 pb-5 space-y-3 text-sm">
+      <a href="#projects" class="block py-2 text-slate-200 hover:text-cyan-400">10 Open-Source PRs</a>
+      <a href="#skills" class="block py-2 text-slate-200 hover:text-cyan-400">Architecture & Skills</a>
+      <a href="#video-mode" class="block py-2 text-cyan-400 font-semibold">Video Guide Mode</a>
+      <a href="#about" class="block py-2 text-slate-200 hover:text-cyan-400">About</a>
+      <a href="#contact" class="block py-2 text-slate-200 hover:text-cyan-400">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-16 pb-20 md:pt-28 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="glow-bg absolute inset-0 -z-10"></div>
+
+      <div class="max-w-4xl">
+        <!-- Live status pill -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-950/60 text-cyan-300 border border-cyan-800/60 mb-6">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span>Open-Source Contributor &bull; S&AI Open-Source Project</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
+          Building resilient systems, 
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-200 to-indigo-400">
+            defensive parsers
+          </span>, 
+          and verifiable tooling.
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-300 font-light leading-relaxed max-w-3xl mb-8">
+          Hi, I'm <strong class="text-white font-medium">Anshuman Holkar</strong> (URN: <code class="font-mono text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded text-sm">e26b07f0734</code>). 
+          I engineer robust backend workflows, RFC-compliant network resolvers, and automated test fixtures that don't silently fail. Recently authored 
+          <strong class="text-cyan-300 font-medium">10 comprehensive Pull Requests</strong> for 
+          <a href="https://github.com/S-AI-Projects/free-programming-books" class="underline decoration-cyan-500/50 hover:text-white" target="_blank">free-programming-books</a> 
+          spanning 9 international technical catalogues.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 mb-14">
+          <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-brand-dark bg-cyan-400 hover:bg-cyan-300 rounded-xl transition-all shadow-lg shadow-cyan-500/25 active:scale-95">
+            <i data-lucide="git-pull-request" class="w-4 h-4"></i> Explore 10 Pull Requests
+          </a>
+          <a href="#video-mode" class="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl transition-all active:scale-95">
+            <i data-lucide="play-circle" class="w-4 h-4 text-cyan-400"></i> Video Walkthrough Guide
+          </a>
+          <a href="https://github.com/anshumanholkar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-xl border border-slate-800 transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i> GitHub
+          </a>
+        </div>
+
+        <!-- 30-Second Trust Metric Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl glass border border-slate-800/80">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">10 / 10</div>
+            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-medium">PRs Submitted & Synced</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400 font-mono">9</div>
+            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-medium">Languages Audited</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">100%</div>
+            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-medium">Self-Test & -O Pass</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">0</div>
+            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-medium">Arbitrary Link Deletions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP PROJECT: 10 OPEN-SOURCE PRS -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/60">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold mb-2">Major Contribution &bull; S&AI Open-Source Project</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            10 Production Pull Requests Showcase
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Each task addresses real-world catalogue data integrity, parser resilience, cross-platform POSIX DNS failures, and RFC 7238 redirect standards on <code class="text-slate-300 font-mono">free-programming-books</code>.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <button class="filter-btn active px-3 py-1.5 rounded-lg bg-cyan-950 text-cyan-300 border border-cyan-700/80 transition-colors" data-filter="all">All (10)</button>
+          <button class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800/60 text-slate-300 border border-slate-700 hover:border-cyan-700 transition-colors" data-filter="parser">Parsers & AST (3)</button>
+          <button class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800/60 text-slate-300 border border-slate-700 hover:border-cyan-700 transition-colors" data-filter="network">Resolvers & HTTP (2)</button>
+          <button class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800/60 text-slate-300 border border-slate-700 hover:border-cyan-700 transition-colors" data-filter="classifier">Classifiers & Audits (5)</button>
+        </div>
+      </div>
+
+      <!-- PR CARDS GRID -->
+      <div id="pr-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Task 1: R10-T001 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="parser">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T001 &bull; PR #128</span>
+              <span class="text-xs text-slate-400 font-mono">Spanish &bull; Issue #1</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Structured Parser with Balanced Parenthesis Matching
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">casts/free-podcasts-screencasts-es.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Regex stopped at first closing parenthesis, dropping URLs like <code class="font-mono">_language)</code>. Malformed lines vanished silently.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Balanced parens matcher <code class="font-mono">(?:\([^\s()]*\)|[^\s()])+</code>, syntax error logger with line numbers, code-fence filter.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T001')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/128" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #128">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 2: R10-T002 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="network">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T002 &bull; PR #129</span>
+              <span class="text-xs text-slate-400 font-mono">Russian &bull; Issue #7</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Bounded HTTP Resolver & RFC 7238 Classification
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">casts/free-podcasts-screencasts-ru.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Substring matching on 'sso' flagged <code class="font-mono">/lessons</code> as a login wall. HTTP 308 mislabeled; hardcoded live dates drifted daily.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Active <code class="font-mono">urllib.request</code> resolver (HEAD/GET, 5s timeout, 5 hops), RFC 7238 308 permanent redirect, path-segment login matching.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T002')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/129" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #129">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 3: R10-T003 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="classifier">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T003 &bull; PR #130</span>
+              <span class="text-xs text-slate-400 font-mono">Slovak &bull; Issue #8</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Conservative URL Normalization & Deduplication
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">books/free-programming-books-sk.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Aggressive deduplication risks destroying distinct anchors. Duplicate status was hardcoded; proposed deletions lacked secondary pair metadata.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Strips tracking parameters while preserving query endpoints; dynamic status; structured <code class="font-mono">PROPOSED_DUPLICATE_REMOVE_SECONDARY</code> pairs.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T003')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/130" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #130">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 4: R10-T004 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="classifier">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T004 &bull; PR #131</span>
+              <span class="text-xs text-slate-400 font-mono">Urdu &bull; Issue #9</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Semantic Category Misplacement Classifier
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">books/free-programming-books-ur.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Relied on hardcoded 2-URL dictionary. Un-curated HTML books misplaced under C++ were completely ignored.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Keyword & path semantic inference <code class="font-mono">infer_expected_category</code>; dynamic <code class="font-mono">MISPLACED</code> flag; strips HTML anchors.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T004')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/131" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #131">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 5: R10-T005 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="classifier">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T005 &bull; PR #132</span>
+              <span class="text-xs text-slate-400 font-mono">Tamil &bull; Issue #10</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              YouTube oEmbed API Metadata Ground-Truth Audit
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">courses/free-courses-ta.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Evidence table was circular—values were copied from the markdown itself without citing an authoritative endpoint. Whole-file checks missing.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Verified metadata against YouTube oEmbed API (<code class="font-mono">format=json</code>) with date stamps; audits 4 required fields across all entries.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T005')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/132" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #132">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 6: R10-T006 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="parser">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T006 &bull; PR #133</span>
+              <span class="text-xs text-slate-400 font-mono">Sinhala &bull; Issue #11</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              GFM Table Cell Tokenizer & Unescaped Pipe Parser
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">courses/free-courses-si.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Escaped pipes (<code class="font-mono">\|</code>) split table columns improperly; URL parens were truncated; malformed rows ignored silently.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Escaped pipe tokenizer, balanced parens extraction, table row syntax error logger with line numbers, URL-keyed test fixtures.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T006')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/133" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #133">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 7: R10-T007 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="network">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T007 &bull; PR #134</span>
+              <span class="text-xs text-slate-400 font-mono">Telugu &bull; Issue #12</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Cross-Platform POSIX/DNS & Auth-Wall Detection
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">books/free-programming-books-te.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Checked only macOS DNS error string; crashed on Linux <code class="font-mono">[Errno -2]</code>. Google Drive sign-in wall was mistakenly treated as 200 KEEP.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Cross-platform regex (macOS <code class="font-mono">nodename</code> + Linux Errno -2/-3); flags Google auth redirect as <code class="font-mono">LOGIN_WALL</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T007')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/134" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #134">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 8: R10-T008 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="parser">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T008 &bull; PR #135</span>
+              <span class="text-xs text-slate-400 font-mono">Russian Tutorials &bull; Issue #13</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Heading Hierarchy Linter & Syntax Tree Validator
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">more/free-programming-interactive-tutorials-ru.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Non-standard bullets were accepted; catalogue notes like <code class="font-mono">*(:construction:)*</code> falsely flagged; dash regex broke on parens in titles.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Stack-based heading depth linter (detects H2->H5 jumps), note whitelist, isolates link separator from title parens.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T008')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/135" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #135">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 9: R10-T009 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="classifier">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T009 &bull; PR #136</span>
+              <span class="text-xs text-slate-400 font-mono">Hebrew &bull; Issue #14</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Multi-Model Course Access Classifier & LTR/RTL Sanitizer
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">courses/free-courses-he.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Classifier ignored inputs and hardcoded 'free registration'; unverified past cohort runs were logically labeled unverified and free at once.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Dynamic classifier for all 4 models (Paid, Open, Reg, Unverified); unavailable runs set model to <code class="font-mono">null</code>; proposed wording in Hebrew.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T009')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/136" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #136">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 10: R10-T010 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="classifier">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">R10-T010 &bull; PR #137</span>
+              <span class="text-xs text-slate-400 font-mono">Greek &bull; Issue #15</span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              Reproducible Maintenance Pass & Observation Provenance
+            </h3>
+            <p class="text-xs text-slate-400 mb-4 font-mono">books/free-programming-books-el.md</p>
+            
+            <div class="space-y-2.5 text-xs text-slate-300 mb-5">
+              <div class="bg-rose-950/30 border border-rose-800/40 p-2.5 rounded-lg text-rose-300">
+                <strong>What was wrong:</strong> Missing facts were filled with invented defaults (200 OK, KEEP); hid Kallipos Cloudflare bot challenges; stability compared function with itself.
+              </div>
+              <div class="bg-emerald-950/30 border border-emerald-800/40 p-2.5 rounded-lg text-emerald-300">
+                <strong>The Engineering Fix:</strong> Strict fact separation (missing = <code class="font-mono">null / UNOBSERVED</code>); manual browser observation provenance; before/after metadata snapshots.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openModal('T010')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Deep-Dive Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/137" target="_blank" class="p-1.5 text-slate-400 hover:text-white rounded-md transition-colors" title="View PR #137">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE VIDEO PRESENTATION GUIDE MODE -->
+    <section id="video-mode" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/60">
+      <div class="p-8 sm:p-10 rounded-3xl glass border border-cyan-500/30 bg-gradient-to-b from-brand-card/90 to-brand-surface/90 relative overflow-hidden">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950 text-cyan-300 border border-cyan-700/60 mb-3">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> 10 Marks Assessment Rubric Teleprompter
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              S&AI 20-Minute Video Recording Teleprompter
+            </h2>
+            <p class="text-sm text-slate-400 mt-1">
+              Aligned with <span class="text-slate-200 font-medium">S&AI Project Video: Student Guide</span>. 
+              Each task is broken down into <span class="text-cyan-400 font-mono font-medium">Part 1 (~20s Explain Problem)</span> and 
+              <span class="text-cyan-400 font-mono font-medium">Part 2 (~1m45s Files Changed Walkthrough)</span>.
+            </p>
+          </div>
+
+          <!-- Video Stopwatch Helper -->
+          <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-4 py-3 rounded-2xl shadow-inner font-mono">
+            <div>
+              <div class="text-[10px] uppercase text-slate-400 font-sans font-medium">Recording Timer</div>
+              <div id="timer-display" class="text-2xl font-bold text-cyan-400">00:00</div>
+            </div>
+            <div class="flex gap-1.5 ml-2">
+              <button id="timer-start" class="p-2 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 transition-colors" title="Start">
+                <i data-lucide="play" class="w-4 h-4"></i>
+              </button>
+              <button id="timer-pause" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors" title="Pause">
+                <i data-lucide="pause" class="w-4 h-4"></i>
+              </button>
+              <button id="timer-reset" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors" title="Reset">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task Selector Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none font-mono text-xs">
+          <button class="vtask-btn active px-3 py-2 rounded-xl bg-cyan-500 text-brand-dark font-bold whitespace-nowrap transition-all" onclick="selectVideoTask(1)">T001 (PR #128)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(2)">T002 (PR #129)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(3)">T003 (PR #130)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(4)">T004 (PR #131)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(5)">T005 (PR #132)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(6)">T006 (PR #133)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(7)">T007 (PR #134)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(8)">T008 (PR #135)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(9)">T009 (PR #136)</button>
+          <button class="vtask-btn px-3 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white whitespace-nowrap transition-all" onclick="selectVideoTask(10)">T010 (PR #137)</button>
+        </div>
+
+        <!-- Dynamic Video Teleprompter Content Card -->
+        <div id="vtask-display" class="bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-slate-800/80 space-y-6">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Quick Tabs Launch Bar -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+            <span>Tip: Open all 10 PR tabs on GitHub on the <strong>Files changed</strong> tab before hitting record!</span>
+          </div>
+          <button onclick="openAllFilesChangedTabs()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open All 10 PR Tabs in Browser
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE, TOOLS & SKILLS -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/60">
+      <div class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold mb-2">Technical Depth</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+        Engineering Competencies & Tooling
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mb-12">
+        A pragmatic, test-driven approach focused on defensive programming, standards compliance, and reproducible environments.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Pillar 1 -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Languages & Core Runtime</h3>
+          <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+            Python 3 (AST parsing, urllib, http.client), C++, Modern JavaScript/TypeScript, SQL, POSIX Shell/Bash scripting.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-cyan-300">Python 3.12+</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">C++</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">TypeScript</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">Bash</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Protocols & RFC Standards</h3>
+          <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+            RFC 7238 Permanent Redirects (HTTP 308), OAuth/SSO Authentication flows, YouTube oEmbed protocols, POSIX DNS error mapping.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-indigo-300">RFC 7238</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">HTTP/1.1</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">oEmbed</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">POSIX DNS</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Verification & Git Workflow</h3>
+          <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+            Deterministic fixture testing, python -O optimization independence, GitHub PR governance, line-retention, zero data-loss pipelines.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-emerald-300">python3 -O</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">Git Worktrees</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">CI/CD</span>
+            <span class="px-2 py-1 rounded bg-slate-800/80 text-slate-300">PyTest</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/60">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="relative">
+            <div class="w-full aspect-square rounded-3xl glass border border-slate-800 p-8 flex flex-col justify-between relative overflow-hidden group">
+              <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-cyan-500/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
+              <div>
+                <span class="font-mono text-xs text-cyan-400 font-semibold uppercase tracking-wider">Engineering Philosophy</span>
+                <h3 class="text-2xl font-extrabold text-white mt-2 leading-tight">
+                  "If code fails silently, it hasn't succeeded at all."
+                </h3>
+              </div>
+              <div class="space-y-3 font-mono text-xs text-slate-400">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
+                  <span>Deterministic > Speculative</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                  <span>Zero Link Deletion Without Proof</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-indigo-400"></i>
+                  <span>Platform-Agnostic Resiliency</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed">
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">About Anshuman</div>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">
+            Software Engineer with a focus on reliability, clarity, and open-source impact.
+          </h2>
+          <p>
+            I am a student software engineer with a passionate focus on systems programming, data verification, and backend reliability. 
+            My approach to software is grounded in rigorous test-driven design: writing parsers that anticipate edge-case syntax, 
+            network clients that gracefully handle timeouts and transient network disruptions, and tests that don't pass by coincidence.
+          </p>
+          <p>
+            Across the 10 PRs for the S&AI Open-Source Project on <code class="text-cyan-300 font-mono">free-programming-books</code>, 
+            I resolved complex real-world defects—from handling bidirectional Unicode marks in Hebrew titles to implementing 
+            cross-platform socket resolution matching both BSD macOS and Linux kernel error signatures.
+          </p>
+          <p>
+            I am currently seeking software engineering internship and full-time opportunities where I can apply strong problem-solving 
+            skills, build maintainable backend services, and contribute to mission-critical infrastructure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & CONVERSION SECTION -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/60 text-center">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800 mb-6">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i> Get in Touch
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Let's build something extraordinary together.
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg mb-10 leading-relaxed">
+          Whether you're hiring for a software engineering role, discussing open-source contributions, or collaborating on a challenging backend problem—my inbox is always open.
+        </p>
+
+        <!-- Fast Contact Cards -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+          <!-- Copy Email Button -->
+          <button id="copy-email-btn" onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-brand-dark font-bold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition-all">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span id="copy-email-text">Copy Email: anshumanholkar30@gmail.com</span>
+          </button>
+          
+          <!-- Mailto -->
+          <a href="mailto:anshumanholkar30@gmail.com" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl glass hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i> Send Email
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/anshumanholkar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl glass hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 transition-colors">
+            <i data-lucide="github" class="w-4 h-4 text-white"></i> GitHub Profile
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-500 font-mono">
+          Anshuman Holkar &bull; Enrollment: e26b07f0734 &bull; S&AI Open-Source Project
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FOR TASK DEEP-DIVE -->
+  <div id="task-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-brand-dark/80 backdrop-blur-md">
+    <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto border border-cyan-500/40 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <div id="modal-content" class="space-y-6">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-900 py-8 px-4 text-center text-xs text-slate-500 font-mono">
+    &copy; 2026 Anshuman Holkar. Built with clean HTML5, Tailwind CSS & Lucide Icons. Designed for conversion.
+  </footer>
+
+  <!-- DATA & SCRIPT -->
+  <script>
+    // Task dataset with complete facts, problems, solutions, and rubric scripts
+    const TASKS_DATA = {
+      T001: {
+        id: "R10-T001",
+        pr: 128,
+        issue: 1,
+        lang: "Spanish Podcasts & Screencasts",
+        target: "casts/free-podcasts-screencasts-es.md",
+        checker: "tools/course_checks/r10-t001.py",
+        branch: "student/e26b07f0734/R10-T001",
+        problemTitle: "Silent dropped URLs & unlogged syntax errors",
+        problem: "URLs containing closing parentheses (such as Wikipedia technical articles ending in '_language)') caused the regular expression to terminate prematurely. Entries vanished silently. Malformed lines were discarded with zero logging.",
+        solution: "Implemented balanced parenthesis matching `(?:\([^\s()]*\)|[^\s()])+`, integrated a syntax error logger with 1-based line numbers, and handled both ``` and ~~~ code blocks.",
+        verification: "python3 -O tools/course_checks/r10-t001.py --self-test -> PASS (exit 0). Shifted catalogue -> FAIL (exit 1).",
+        lines: "Lines 15, 20, 21 verified field-by-field against expected_selected.json.",
+        part1Script: "R10-T001. The Spanish screencasts catalogue contains URLs with internal parentheses, like Wikipedia technical guides. The previous regex truncated these links at the first closing paren, causing valid entries to vanish silently from the results. Non-matching lines were also dropped without line numbers, concealing catalogue corruption.",
+        part2Script: "On PR #128 under Files changed, I updated the parser to use a balanced-parenthesis regex pattern. I added an error collection pipeline that records malformed lines with their exact 1-based line numbers, and added tilde code-fence filtering. I verified this using the --self-test suite under both normal Python and python3 -O, confirming exit 0 on success and exit 1 when the catalogue is shifted."
+      },
+      T002: {
+        id: "R10-T002",
+        pr: 129,
+        issue: 7,
+        lang: "Russian Podcasts & Screencasts",
+        target: "casts/free-podcasts-screencasts-ru.md",
+        checker: "tools/course_checks/r10-t002.py",
+        branch: "student/e26b07f0734/R10-T002",
+        problemTitle: "Missing active resolver, false login-walls & date drift",
+        problem: "Zero active HTTP requests were executed (results were static). Substring search for 'sso' flagged legitimate URLs like '/lessons' as login walls. HTTP 308 permanent redirect was misclassified. Stamping datetime.now() caused diffs to drift daily.",
+        solution: "Implemented bounded urllib.request resolver (HEAD with GET fallback, 5s timeout, 5 hops). Complies with RFC 7238 HTTP 308 permanent redirects. Pinned observation fixtures to 2026-11-23.",
+        verification: "python3 -O tools/course_checks/r10-t002.py --self-test -> PASS (exit 0). Resolves redirect chains and transient socket errors.",
+        lines: "Lines 24, 25, 26 verified. Retained with UPDATE_HTTPS recommendations.",
+        part1Script: "R10-T002. This task manages Russian podcast redirect verification. The previous code had no active network resolver, misclassified HTTP 308 permanent redirects as temporary, and used a naive substring search that flagged ordinary pages like '/lessons' as login walls because it contained 'sso'.",
+        part2Script: "On PR #129 under Files changed, I implemented an active urllib.request resolver with a 5-hop budget and 5.0-second timeout. I updated login-wall detection to inspect whole path segments, categorized HTTP 301 and 308 as MOVED_PERMANENTLY, and pinned live observations to a dated fixture file. All self-tests pass under python3 -O, and zero links were arbitrarily removed."
+      },
+      T003: {
+        id: "R10-T003",
+        pr: 130,
+        issue: 8,
+        lang: "Slovak Programming Books",
+        target: "books/free-programming-books-sk.md",
+        checker: "tools/course_checks/r10-t003.py",
+        branch: "student/e26b07f0734/R10-T003",
+        problemTitle: "Aggressive normalization & missing pair provenance",
+        problem: "Aggressive URL deduplication risked collapsing distinct anchors and query-dependent resources. Duplicate status was hardcoded rather than dynamically computed, and candidate deletions lacked secondary pair metadata.",
+        solution: "Engineered conservative URL normalizer stripping tracking parameters while keeping query endpoints. Dynamically evaluates duplicates. Emits structured PROPOSED_DUPLICATE_REMOVE_SECONDARY pairs.",
+        verification: "python3 -O tools/course_checks/r10-t003.py --self-test -> PASS (exit 0). Shifted catalogue -> FAIL (exit 1).",
+        lines: "Lines 15, 20, 25 verified against expected_selected.json.",
+        part1Script: "R10-T003. For Slovak books, aggressive URL deduplication is dangerous because stripping query parameters or combining distinct section anchors will destroy access to distinct chapters. Furthermore, candidate deletions previously lacked paired metadata showing which duplicate was retained.",
+        part2Script: "On PR #130 under Files changed, I implemented conservative URL normalization that removes tracking params while preserving functional endpoints and anchors. The tool dynamically marks status as DUPLICATE or UNIQUE and generates paired metadata under PROPOSED_DUPLICATE_REMOVE_SECONDARY. Verified with offline fixtures under python3 -O with zero automatic deletions."
+      },
+      T004: {
+        id: "R10-T004",
+        pr: 131,
+        issue: 9,
+        lang: "Urdu Programming Books",
+        target: "books/free-programming-books-ur.md",
+        checker: "tools/course_checks/r10-t004.py",
+        branch: "student/e26b07f0734/R10-T004",
+        problemTitle: "Hardcoded 2-URL dictionary & blind taxonomy checker",
+        problem: "The classifier only checked whether URLs matched a static dictionary containing just two entries. Novel un-curated HTML books misplaced under C++ or vice versa were completely missed.",
+        solution: "Implemented generalized semantic category inference (infer_expected_category) parsing keywords and path tokens. Dynamically assigns MISPLACED or VALID_CATEGORY status with subject citations.",
+        verification: "python3 -O tools/course_checks/r10-t004.py --self-test -> PASS (exit 0). Evaluator probe with novel books passes.",
+        lines: "Lines 9 and 14 confirmed in correct taxonomy sections.",
+        part1Script: "R10-T004. Category placement in Urdu books previously relied on a hardcoded dictionary of only two URLs. When tested against novel books—like an HTML book placed under C++—the checker was completely blind and returned zero misplaced entries.",
+        part2Script: "On PR #131 under Files changed, I created a keyword-driven category inference algorithm in infer_expected_category. It analyzes title and URL tokens to dynamically identify MISPLACED books and assign subject citations. Tested against edge-case fixtures and verified under python3 -O, confirming lines 9 and 14 are correctly categorized."
+      },
+      T005: {
+        id: "R10-T005",
+        pr: 132,
+        issue: 10,
+        lang: "Tamil Programming Courses",
+        target: "courses/free-courses-ta.md",
+        checker: "tools/course_checks/r10-t005.py",
+        branch: "student/e26b07f0734/R10-T005",
+        problemTitle: "Circular evidence table & unverified metadata claims",
+        problem: "The evidence table copied proposed values directly from the markdown file without citing external sources. Whole-file validation of mandatory fields was absent.",
+        solution: "Grounded metadata in official YouTube oEmbed API citations with observation dates (2026-11-23). Audits all four mandatory catalogue fields across every entry in the file.",
+        verification: "python3 -O tools/course_checks/r10-t005.py --self-test -> PASS (exit 0). Whole catalogue audited with line numbers.",
+        lines: "Lines 35, 36, 41 verified against oEmbed API ground truth.",
+        part1Script: "R10-T005. This metadata verification task for Tamil courses had a circular evidence table: it copied values directly from the unverified catalogue itself without citing external sources, and only validated three entries instead of auditing the file.",
+        part2Script: "On PR #132 under Files changed, I integrated citations from YouTube's official oEmbed API endpoint with recorded observation dates. I implemented whole-file validation for all four required fields: title, url, author, and category. Self-test passes on all fixtures under python3 -O."
+      },
+      T006: {
+        id: "R10-T006",
+        pr: 133,
+        issue: 11,
+        lang: "Sinhala Programming Courses",
+        target: "courses/free-courses-si.md",
+        checker: "tools/course_checks/r10-t006.py",
+        branch: "student/e26b07f0734/R10-T006",
+        problemTitle: "Escaped pipe table splitting & URL truncation",
+        problem: "Markdown tables containing escaped pipes (\|) split columns improperly, corrupting row parsing. URLs containing parentheses were truncated, and malformed rows were ignored.",
+        solution: "Engineered robust GFM table tokenizer unescaping internal pipes. Supports balanced URL parens, error logging for malformed rows with line numbers, and URL-keyed test fixtures.",
+        verification: "python3 -O tools/course_checks/r10-t006.py --self-test -> PASS (exit 0). Shifted catalogue -> FAIL (exit 1).",
+        lines: "Lines 19, 24, 25 mapped exactly to expected_selected.json.",
+        part1Script: "R10-T006. In Sinhala course tables, escaped pipe characters inside link titles broke column alignment in the parser. Additionally, closing parentheses in URLs were truncated, and malformed rows were silently ignored.",
+        part2Script: "On PR #133 under Files changed, I implemented a markdown table cell tokenizer that unescapes pipes and extracts URLs with balanced parentheses. Malformed rows are logged with exact line numbers, and fixtures are keyed by URL rather than brittle array offsets. Verified under python3 -O."
+      },
+      T007: {
+        id: "R10-T007",
+        pr: 134,
+        issue: 12,
+        lang: "Telugu Programming Books",
+        target: "books/free-programming-books-te.md",
+        checker: "tools/course_checks/r10-t007.py",
+        branch: "student/e26b07f0734/R10-T007",
+        problemTitle: "OS-specific DNS regex & hidden Google sign-in wall",
+        problem: "DNS errors only checked macOS error strings, failing completely on Linux [Errno -2]. On Line 12, a Google Drive link redirecting to a Google account login page was falsely marked as 200 KEEP.",
+        solution: "Implemented cross-platform DNS regex (macOS nodename + Linux Errno -2/-3). Active urllib HTTP client flags Google authentication redirects as LOGIN_WALL for manual review.",
+        verification: "python3 -O tools/course_checks/r10-t007.py --self-test -> PASS (exit 0). Cross-platform DNS fixtures verified.",
+        lines: "Lines 12, 14, 17 mapped. Line 12 flagged as LOGIN_WALL without deletion.",
+        part1Script: "R10-T007. For Telugu books, the DNS failure check only recognized macOS error strings, failing on Linux CI environments. Worse, a Google Drive link on Line 12 redirecting to a sign-in wall was incorrectly classified as 200 OK and marked KEEP.",
+        part2Script: "On PR #134 under Files changed, I implemented cross-platform DNS error matching covering both macOS and Linux errno patterns. I added active HTTP resolution with browser user-agents, flagging the Google login wall as MANUAL_REVIEW_AUTH_REQUIRED while retaining the link for review. Passes python3 -O self-tests."
+      },
+      T008: {
+        id: "R10-T008",
+        pr: 135,
+        issue: 13,
+        lang: "Russian Interactive Tutorials",
+        target: "more/free-programming-interactive-tutorials-ru.md",
+        checker: "tools/course_checks/r10-t008.py",
+        branch: "student/e26b07f0734/R10-T008",
+        problemTitle: "Skipped heading hierarchy, false note errors & bullet syntax",
+        problem: "Skipped heading levels (H2 directly to H5) were ignored. Standard status annotations like *(:construction: in process)* triggered syntax errors. Dash regex threw false alarms on titles with parens.",
+        solution: "Built heading hierarchy stack validator (flags skipped levels), added note whitelist, isolated dash spacing to link-separator boundary, and enforced strict '* ' bullet syntax.",
+        verification: "python3 -O tools/course_checks/r10-t008.py --self-test -> PASS (exit 0). All probe edge cases pass.",
+        lines: "Lines 25, 34, 48 mapped and verified.",
+        part1Script: "R10-T008. This formatting checker ignored heading hierarchy jumps from H2 directly to H5. It also falsely rejected standard catalogue notes like construction emojis and threw false errors on titles with parenthetical hyphens.",
+        part2Script: "On PR #135 under Files changed, I added a stack-based heading hierarchy linter, enforced strict '* ' bullet syntax, whitelisted standard status annotations, and fixed the dash-spacing regex to only check the separator after the link. Verified all edge cases under python3 -O."
+      },
+      T009: {
+        id: "R10-T009",
+        pr: 136,
+        issue: 14,
+        lang: "Hebrew Programming Courses",
+        target: "courses/free-courses-he.md",
+        checker: "tools/course_checks/r10-t009.py",
+        branch: "student/e26b07f0734/R10-T009",
+        problemTitle: "Input-ignoring access classifier & logical status conflict",
+        problem: "classify_access() ignored inputs and unconditionally returned 'free registration'. Unavailable past course runs were marked UNVERIFIED and free registration simultaneously, which is a logical contradiction.",
+        solution: "Input-driven classifier evaluating all 4 fixtures (Paid, Open, Reg, Unverified). Unavailable runs set access model to null and status to UNVERIFIED. Proposed Hebrew annotation *(סטטוס לא מאומת)*.",
+        verification: "python3 -O tools/course_checks/r10-t009.py --self-test -> PASS (exit 0). Strips Unicode LTR/RTL marks.",
+        lines: "Lines 12, 17, 18 mapped. Zero credentials stored in records.",
+        part1Script: "R10-T009. The access classifier previously ignored its input and always returned free with registration, even for paid courses. Furthermore, unavailable course runs were labeled UNVERIFIED and free registration at the same time, which is contradictory.",
+        part2Script: "On PR #136 under Files changed, I rewrote classify_access to dynamically evaluate evidence across all 4 models. For unavailable runs, the access model is set to null with status UNVERIFIED, adhering to policy that past runs are preserved. Sanitized Hebrew direction marks and verified under python3 -O."
+      },
+      T010: {
+        id: "R10-T010",
+        pr: 137,
+        issue: 15,
+        lang: "Greek Programming Books",
+        target: "books/free-programming-books-el.md",
+        checker: "tools/course_checks/r10-t010.py",
+        branch: "student/e26b07f0734/R10-T010",
+        problemTitle: "Fabricated 200 defaults, bot-challenge bypass & circular tests",
+        problem: "When facts were missing, the script fabricated '200 OK / verified / KEEP'. Concealed that automated requests are blocked by Kallipos Cloudflare bot challenges. Stability test compared function with itself.",
+        solution: "Strict fact separation (missing = null / UNOBSERVED). Manual browser observation provenance documented (2026-11-23). Before/after metadata snapshots, decision provenance by Anshuman Holkar.",
+        verification: "python3 -O tools/course_checks/r10-t010.py --self-test -> PASS (exit 0). Output stability verified against committed results.json.",
+        lines: "Lines 19, 20, 25 mapped to Kallipos repositories.",
+        part1Script: "R10-T010. When technical facts were missing, this script fabricated default facts: 200 OK and decision KEEP, violating fact-recommendation separation. It also hid the fact that automated requests are blocked by Kallipos anti-bot challenge pages.",
+        part2Script: "On PR #137 under Files changed, I removed fabricated defaults: missing facts appear as null and UNOBSERVED. I recorded manual browser observation provenance for Kallipos entries and added before/after metadata snapshots with decision provenance. Output stability is verified against committed results.json under python3 -O."
+      }
+    };
+
+    // Filter cards
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-cyan-950', 'text-cyan-300', 'border-cyan-700/80');
+          b.classList.add('bg-slate-800/60', 'text-slate-300', 'border-slate-700');
+        });
+        btn.classList.add('active', 'bg-cyan-950', 'text-cyan-300', 'border-cyan-700/80');
+        btn.classList.remove('bg-slate-800/60', 'text-slate-300', 'border-slate-700');
+
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#pr-grid > div').forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal
+    function openModal(taskId) {
+      const data = TASKS_DATA[taskId];
+      if (!data) return;
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold">${data.id} &bull; Pull Request #${data.pr}</span>
+            <h3 class="text-xl font-bold text-white mt-2">${data.lang}</h3>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-xs">
+          <div>
+            <div class="text-slate-400 font-mono mb-1">Target Catalogue & Checker:</div>
+            <code class="block font-mono bg-slate-900/90 text-cyan-300 p-2.5 rounded-lg border border-slate-800">${data.target} &bull; ${data.checker}</code>
+          </div>
+
+          <div class="bg-rose-950/20 border border-rose-800/40 p-4 rounded-xl text-rose-200">
+            <h4 class="font-bold text-sm text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4"></i> The Problem & Why It Mattered:</h4>
+            <p class="leading-relaxed">${data.problem}</p>
+          </div>
+
+          <div class="bg-emerald-950/20 border border-emerald-800/40 p-4 rounded-xl text-emerald-200">
+            <h4 class="font-bold text-sm text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4"></i> The Solution & Technical Architecture:</h4>
+            <p class="leading-relaxed">${data.solution}</p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-300 mb-1">Verification Command & Result:</h4>
+            <code class="block font-mono bg-slate-900/90 text-amber-300 p-2.5 rounded-lg border border-slate-800">${data.verification}</code>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-300 mb-1">Selected Line Retention:</h4>
+            <p class="text-slate-400">${data.lines}</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <a href="https://github.com/S-AI-Projects/free-programming-books/pull/${data.pr}" target="_blank" class="px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-brand-dark font-bold rounded-xl transition-colors flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open PR #${data.pr} on GitHub
+          </a>
+          <a href="https://github.com/S-AI-Projects/free-programming-books/pull/${data.pr}/files" target="_blank" class="px-4 py-2.5 glass hover:bg-slate-800 text-white font-medium rounded-xl border border-slate-700 transition-colors flex items-center gap-1.5">
+            <i data-lucide="file-code" class="w-3.5 h-3.5 text-cyan-400"></i> View Files Changed Tab
+          </a>
+        </div>
+      `;
+      lucide.createIcons();
+      document.getElementById('task-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('task-modal').classList.add('hidden');
+    }
+
+    // Video Mode Switcher
+    function selectVideoTask(num) {
+      document.querySelectorAll('.vtask-btn').forEach((b, idx) => {
+        if (idx === num - 1) {
+          b.classList.remove('bg-slate-800/80', 'text-slate-300');
+          b.classList.add('active', 'bg-cyan-500', 'text-brand-dark', 'font-bold');
+        } else {
+          b.classList.remove('active', 'bg-cyan-500', 'text-brand-dark', 'font-bold');
+          b.classList.add('bg-slate-800/80', 'text-slate-300');
+        }
+      });
+
+      const key = `T${String(num).padStart(3, '0')}`;
+      const data = TASKS_DATA[key];
+      if (!data) return;
+
+      const display = document.getElementById('vtask-display');
+      display.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+          <div>
+            <div class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Video Walkthrough &bull; Step ${num} of 10</div>
+            <h3 class="text-xl font-extrabold text-white mt-1">${data.id} (PR #${data.pr}) &bull; ${data.lang}</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/${data.pr}/files" target="_blank" class="px-3.5 py-1.5 bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 transition-colors">
+              <i data-lucide="external-link" class="w-3 h-3"></i> Open PR #${data.pr} Files Changed
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Part 1 -->
+          <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">Part 1: Explain Task (~20 s &bull; 0.5 Mark)</span>
+              <span class="text-xs text-slate-500 font-mono">Spoken script</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-sans italic bg-slate-900/60 p-3.5 rounded-lg border border-slate-800/80">
+              "${data.part1Script}"
+            </p>
+            <div class="text-[11px] text-slate-400 font-mono flex items-center gap-1">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-400"></i> Mention task ID, what was wrong, and why it mattered to repository users.
+            </div>
+          </div>
+
+          <!-- Part 2 -->
+          <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Part 2: Show Change (~1m 45s &bull; 0.5 Mark)</span>
+              <span class="text-xs text-slate-500 font-mono">On Files changed tab</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-sans italic bg-slate-900/60 p-3.5 rounded-lg border border-slate-800/80">
+              "${data.part2Script}"
+            </p>
+            <div class="text-[11px] text-slate-400 font-mono flex items-center gap-1">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-400"></i> Point at changed lines, mention impact, and how you verified your changes.
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function openAllFilesChangedTabs() {
+      const prs = [128, 129, 130, 131, 132, 133, 134, 135, 136, 137];
+      prs.forEach(pr => {
+        window.open(`https://github.com/S-AI-Projects/free-programming-books/pull/${pr}/files`, '_blank');
+      });
+    }
+
+    // Stopwatch logic
+    let timerSecs = 0;
+    let timerInterval = null;
+
+    function formatTime(s) {
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    document.getElementById('timer-start').addEventListener('click', () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        timerSecs++;
+        document.getElementById('timer-display').innerText = formatTime(timerSecs);
+      }, 1000);
+    });
+
+    document.getElementById('timer-pause').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+
+    document.getElementById('timer-reset').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSecs = 0;
+      document.getElementById('timer-display').innerText = "00:00";
+    });
+
+    // Copy Email
+    function copyEmail() {
+      const email = "anshumanholkar30@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const textSpan = document.getElementById('copy-email-text');
+        textSpan.innerText = "Copied to clipboard!";
+        setTimeout(() => {
+          textSpan.innerText = "Copy Email: " + email;
+        }, 3000);
+      });
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Initialize Video Task 1 on load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectVideoTask(1);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
